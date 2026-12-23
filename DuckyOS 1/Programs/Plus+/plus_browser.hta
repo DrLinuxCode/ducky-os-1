@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Plus+</title>
+    <hta:application
+        id="PlusApp"
+        applicationname="Plus+"
+        border="thin"
+        caption="yes"
+        maximizebutton="yes"
+        minimizebutton="yes"
+        scroll="yes"
+        singleinstance="yes"
+        sysmenu="yes"
+        windowstate="normal"
+    />
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script type="text/javascript">
+        function openExternal(url) {
+            try {
+                var shell = new ActiveXObject("WScript.Shell");
+                shell.Run(url, 1, false);
+            } catch (e) {
+                alert("Не удалось открыть браузер по умолчанию. Проверьте настройки Windows.");
+            }
+            return false;
+        }
+
+        function searchYandex(form) {
+            var query = form.elements["text"].value;
+            if (!query || !query.replace(/^\s+|\s+$/g, "")) return false;
+            return openExternal("https://yandex.ru/search/?text=" + encodeURIComponent(query));
+        }
+
+        function searchRutube(form) {
+            var query = form.elements["text"].value;
+            if (!query || !query.replace(/^\s+|\s+$/g, "")) return false;
+            return openExternal("https://rutube.ru/search/?query=" + encodeURIComponent(query));
+        }
+    </script>
+</head>
+<body>
+    <h1>Plus+</h1>
+
+    <form onsubmit="return searchYandex(this);">
+        <input type="text" name="text" class="search" placeholder="Яндекс" autocomplete="off">
+        <button type="submit" class="button" title="Искать в Яндексе">Искать</button>
+    </form>
+
+    <form onsubmit="return searchRutube(this);">
+        <input type="text" name="text" class="search" placeholder="Rutube" autocomplete="off">
+        <button type="submit" class="button" title="Искать на Rutube">Искать</button>
+    </form>
+</body>
+</html>
